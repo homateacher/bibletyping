@@ -69,8 +69,6 @@
             --primary-color: #38bdf8; --light-gray: #334155; --card-bg: #334155;
             --verse-box-bg: #0f172a; --verse-text-color: #38bdf8;
         }
-
-        /* 🌟 신규 테마 5종 CSS 추가 */
         [data-theme="galaxy"] {
             --bg-color: #0b0f19; --container-bg: #111827; --text-color: #f3f4f6;
             --primary-color: #818cf8; --light-gray: #1f2937; --card-bg: #1f2937;
@@ -153,6 +151,110 @@
             border: none; border-radius: 8px; font-size: 15px; cursor: pointer; font-weight: bold;
         }
 
+        /* 📅 묵상 출석 달력 CSS 스타일 완전 보강 */
+        .calendar-container {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid var(--light-gray);
+        }
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 16px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            text-align: center;
+        }
+        .cal-day-label {
+            font-size: 12px;
+            font-weight: bold;
+            padding-bottom: 6px;
+            color: var(--text-color);
+        }
+        .cal-cell {
+            background-color: var(--container-bg);
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            min-height: 48px;
+            padding: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            box-sizing: border-box;
+            position: relative;
+        }
+        .cal-cell.today {
+            border: 2px solid var(--primary-color);
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        .cal-cell.checked {
+            background-color: rgba(244, 162, 97, 0.15);
+        }
+        .stamp-icon {
+            font-size: 14px;
+            margin-top: 2px;
+        }
+
+        /* 🎯 말씀 퀴즈 UI CSS 스타일 완전 보강 */
+        .quiz-card {
+            background-color: var(--card-bg);
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid var(--light-gray);
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .quiz-question {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+        .quiz-verse-box {
+            background-color: var(--verse-box-bg);
+            border-left: 4px solid var(--accent-color);
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+            color: var(--verse-text-color);
+            word-break: keep-all;
+        }
+        .quiz-options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .quiz-option-btn {
+            background-color: var(--container-bg);
+            border: 2px solid var(--primary-color);
+            color: var(--text-color);
+            padding: 12px 8px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .quiz-option-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
         .book-progress-wrapper {
             background-color: var(--bg-color); padding: 12px; border-radius: 10px; margin-bottom: 15px; border: 1px dashed var(--primary-color);
         }
@@ -208,7 +310,7 @@
         .history-meta { display: flex; justify-content: space-between; color: var(--primary-color); font-weight: bold; margin-bottom: 6px; }
 
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 1000; display: none; padding: 10px; box-sizing: border-box; }
-        .modal-content { background-color: white; padding: 20px; border-radius: 16px; width: 100%; max-width: 440px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); color: #212529; max-height: 85vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        .modal-content { background-color: white; padding: 20px; border-radius: 16px; width: 100%; max-width: 460px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); color: #212529; max-height: 85vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
         .modal-verse-preview { background-color: #f1f3f5; padding: 12px; border-radius: 8px; text-align: left; font-size: 13px; line-height: 1.5; color: #343a40; margin-bottom: 12px; max-height: 110px; overflow-y: auto; border-left: 4px solid var(--primary-color); white-space: pre-wrap; }
         
         .capture-card { background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%); padding: 30px 20px; border-radius: 12px; color: #1e293b; border: 2px solid var(--primary-color); margin-bottom: 12px; text-align: center; }
@@ -219,36 +321,16 @@
             background-color: var(--accent-color); color: white; border: none; border-radius: 6px;
             padding: 4px 8px; font-size: 11px; font-weight: bold; cursor: pointer; transition: opacity 0.2s;
         }
-        .btn-bookmark-current:hover { opacity: 0.85; }
 
-        .calendar-container {
-            background-color: var(--card-bg); border-radius: 12px; padding: 15px; margin-bottom: 20px;
-            border: 1px solid var(--light-gray);
+        .shop-section-title {
+            font-size: 14px; font-weight: bold; color: var(--primary-color); margin: 15px 0 10px 0; text-align: left;
+            border-bottom: 2px solid var(--light-gray); padding-bottom: 4px;
         }
-        .calendar-header { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: bold; margin-bottom: 10px; color: var(--primary-color); }
-        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
-        .cal-day-label { font-size: 11px; font-weight: bold; color: var(--text-shadow); padding-bottom: 4px; }
-        .cal-cell {
-            background-color: var(--container-bg); border-radius: 8px; padding: 8px 2px; font-size: 12px;
-            min-height: 38px; display: flex; flex-direction: column; justify-content: space-between; align-items: center;
-            border: 1px solid var(--light-gray); position: relative;
-        }
-        .cal-cell.today { border: 2px solid var(--primary-color); font-weight: bold; }
-        .cal-cell.checked { background-color: rgba(244, 162, 97, 0.15); border-color: var(--accent-color); }
-        .stamp-icon { font-size: 12px; margin-top: 2px; }
 
-        .quiz-card {
-            background-color: var(--card-bg); border-radius: 12px; padding: 18px; margin-bottom: 15px;
-            border: 2px solid var(--primary-color); text-align: center;
+        .pray-card {
+            background-color: var(--card-bg); border-radius: 10px; padding: 12px; margin-bottom: 10px;
+            border-left: 4px solid var(--accent-color); text-align: left; font-size: 13px;
         }
-        .quiz-question { font-size: 16px; font-weight: bold; margin-bottom: 12px; color: var(--primary-color); line-height: 1.5; }
-        .quiz-verse-box { background-color: var(--verse-box-bg); padding: 12px; border-radius: 8px; font-size: 14px; line-height: 1.6; margin-bottom: 15px; text-align: left; }
-        .quiz-options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-        .quiz-option-btn {
-            padding: 10px; border: 1px solid var(--primary-color); background-color: var(--container-bg);
-            color: var(--text-color); border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; transition: all 0.2s;
-        }
-        .quiz-option-btn:hover { background-color: var(--primary-color); color: white; }
 
         @media print {
             body * { visibility: hidden; }
@@ -264,7 +346,7 @@
         <h1>✍️ 청지기를 위한 말씀 타이핑 게임</h1>
         <div class="header-btns">
             <button class="theme-toggle" id="soundBtn" onclick="toggleSound()">🔊 소리 ON</button>
-            <button class="theme-toggle" onclick="openThemeModal()">🎨 테마</button>
+            <button class="theme-toggle" onclick="openShopModal()" style="background-color: var(--accent-color); color: white; border: none;">🏪 훈장 상점</button>
             <button class="theme-toggle" id="themeBtn">야간 모드</button>
         </div>
     </header>
@@ -286,6 +368,7 @@
         <button class="tab-btn" id="btn-recommend" onclick="switchTab('recommend-tab')">✨ 추천 말씀</button>
         <button class="tab-btn" id="btn-timeattack" onclick="switchTab('timeattack-tab')">⏱️ 1분 타임어택</button>
         <button class="tab-btn" id="btn-quiz" onclick="switchTab('quiz-tab')">🎯 말씀 퀴즈</button>
+        <button class="tab-btn" id="btn-pray" onclick="switchTab('pray-tab')">🕊️ 기도 보관함</button>
         <button class="tab-btn" id="btn-calendar" onclick="switchTab('calendar-tab')">📅 묵상 달력</button>
         <button class="tab-btn" id="btn-bookmark" onclick="switchTab('bookmark-tab')">⭐ 책갈피</button>
         <button class="tab-btn" id="btn-stats" onclick="switchTab('stats-tab')">📊 필사 리포트</button>
@@ -302,11 +385,16 @@
             <div class="total-gauge-bg"><div class="total-gauge-fill" id="totalGaugeFill"></div></div>
         </div>
 
+        <div style="background-color: var(--card-bg); padding: 12px; border-radius: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 13px; font-weight: bold; color: var(--primary-color);">📌 선택한 장 필사 완료 횟수</span>
+            <span style="font-size: 14px; font-weight: bold; color: var(--accent-color);" id="chapterFinishCountDisplay">0회 완독</span>
+        </div>
+
         <label for="book-select" style="font-weight: bold; display: block; margin-bottom: 6px; font-size: 14px;">📖 말씀 책 선택</label>
         <select id="book-select" onchange="onBookChange()"></select>
 
         <label for="chapter-select" style="font-weight: bold; display: block; margin-bottom: 6px; font-size: 14px;">📑 장 선택</label>
-        <select id="chapter-select"></select>
+        <select id="chapter-select" onchange="updateChapterFinishDisplay()"></select>
         
         <button class="action-btn" onclick="startBuiltInTranscription()">선택한 장 필사 시작하기</button>
     </div>
@@ -418,11 +506,22 @@
     <div id="quiz-tab" class="tab-content">
         <div class="quiz-card">
             <div class="quiz-question" id="quizTitle">🎯 말씀을 되새기는 빈칸 퀴즈</div>
-            <p style="font-size: 12px; color: var(--text-shadow); margin-top: -6px; margin-bottom: 12px;">괄호 안에 들어갈 바른 단어를 선택하세요!</p>
+            <p style="font-size: 12px; color: var(--text-shadow); margin-top: 0px; margin-bottom: 12px;">괄호 안에 들어갈 바른 단어를 선택하세요!</p>
             <div class="quiz-verse-box" id="quizVerseText">문제를 불러오는 중...</div>
             <div class="quiz-options-grid" id="quizOptionsContainer"></div>
         </div>
         <button class="action-btn" onclick="generateRandomQuiz()" style="background-color: var(--accent-color);">🎲 다음 퀴즈 도전하기</button>
+    </div>
+
+    <!-- 🕊️ 탭 5: 나만의 기도 보관함 -->
+    <div id="pray-tab" class="tab-content">
+        <h3 style="margin-top: 0; font-size: 16px;">🕊️ 나만의 기도제목 보관함</h3>
+        <p style="font-size: 12px; color: var(--text-shadow); margin-bottom: 12px;">오늘 타이핑 포인트로 구매한 기도 쿠폰으로 기도제목을 작성하세요.</p>
+        <div style="display: flex; justify-content: space-between; align-items: center; background-color: var(--card-bg); padding: 12px; border-radius: 10px; margin-bottom: 15px;">
+            <span style="font-size: 13px; font-weight: bold;" id="prayCouponDisplay">🎫 보유 기도 쿠폰: 0개</span>
+            <button class="action-btn" style="width: auto; padding: 6px 12px; font-size: 12px; background-color: var(--accent-color);" onclick="openAddPrayModal()">✍️ 기도제목 등록하기</button>
+        </div>
+        <div id="prayListContainer"></div>
     </div>
 
     <!-- 📅 묵상 출석 달력 탭 -->
@@ -448,14 +547,14 @@
         </div>
     </div>
 
-    <!-- ⭐ 탭 5: 나만의 말씀 책갈피 -->
+    <!-- ⭐ 탭 6: 나만의 말씀 책갈피 -->
     <div id="bookmark-tab" class="tab-content">
         <h3 style="margin-top: 0; font-size: 16px;">⭐ 나만의 말씀 보관함 (책갈피)</h3>
         <p style="font-size: 12px; color: var(--text-shadow); margin-bottom: 12px;">보관해 둔 소중한 말씀을 선택해서 바로 필사해 보세요!</p>
         <div id="bookmarkContainer"></div>
     </div>
 
-    <!-- 📊 탭 6: 필사 리포트 & 통계 -->
+    <!-- 📊 탭 7: 필사 리포트 & 데이터 백업/복원 -->
     <div id="stats-tab" class="tab-content">
         <h3 style="margin-top: 0; font-size: 16px;">📊 나만의 말씀 필사 성찰 리포트</h3>
         <div class="speed-records-container">
@@ -478,9 +577,21 @@
                 <div class="val" id="statMemoCount">0 개</div>
             </div>
         </div>
+
+        <div style="background-color: var(--card-bg); border-radius: 12px; padding: 15px; border: 1px dashed var(--primary-color); margin-top: 20px; text-align: center;">
+            <h4 style="margin: 0 0 8px 0; color: var(--primary-color);">💾 필사 데이터 안전 백업 & 복원</h4>
+            <p style="font-size: 11px; color: var(--text-shadow); margin-bottom: 12px; line-height: 1.4;">
+                기기를 변경하거나 브라우저 기록을 정리할 때 데이터가 삭제되지 않도록 파일로 저장 및 복원할 수 있습니다.
+            </p>
+            <div style="display: flex; gap: 8px;">
+                <button class="action-btn" onclick="exportDataBackup()" style="background-color: var(--primary-color); font-size: 13px;">📥 나의 데이터 백업하기</button>
+                <button class="action-btn" onclick="triggerImportData()" style="background-color: var(--accent-color); font-size: 13px;">📤 백업 파일 불러오기</button>
+            </div>
+            <input type="file" id="importFileInput" accept=".json" style="display: none;" onchange="importDataBackup(event)">
+        </div>
     </div>
 
-    <!-- 🎖️ 탭 7: 훈장 전시대 -->
+    <!-- 🎖️ 탭 8: 훈장 전시대 -->
     <div id="badge-tab" class="tab-content">
         <h3 style="margin-top: 0; font-size: 16px;">📜 청지기 훈장 및 업적 전시대</h3>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
@@ -523,17 +634,88 @@
     </div>
 </div>
 
-<!-- 🎨 테마 스토어 모달 (신규 테마 5종 확장) -->
-<div class="modal-overlay" id="themeModal">
+<!-- 🏪 훈장 토큰 통합 상점 모달 -->
+<div class="modal-overlay" id="shopModal">
     <div class="modal-content">
-        <div style="font-size: 30px; margin-bottom: 8px;">🎨</div>
-        <h3 style="margin: 0 0 8px 0; font-size: 16px;">🎨 말씀 테마 스토어</h3>
-        <p style="font-size: 12px; color: #4f5d75; margin-bottom: 15px;">훈장을 모으면 아름다운 말씀 배경 테마가 해금됩니다!</p>
+        <div style="font-size: 32px; margin-bottom: 4px;">🏪</div>
+        <h3 style="margin: 0 0 6px 0; font-size: 17px;">🏪 청지기 훈장 토큰 상점</h3>
+        <p style="font-size: 12px; color: #4f5d75; margin-bottom: 12px;">
+            훈장 <b>토큰(🪙)</b>으로 테마를 해금하고, 오늘 <b>포인트(💎)</b>로 교환 및 사용하세요!
+        </p>
         
-        <button class="action-btn" onclick="selectTheme('default')" style="background-color: #4a6fa5; margin-bottom: 15px;">⚪ 기본 테마로 돌아가기</button>
-        
+        <div style="display: flex; justify-content: space-around; background-color: var(--card-bg); padding: 8px; border-radius: 8px; font-size: 12px; font-weight: bold; margin-bottom: 12px;">
+            <span id="shopTokenCount">🪙 훈장 토큰: 0개</span>
+            <span id="shopPointCount">💎 오늘 포인트: 0 P</span>
+        </div>
+
+        <!-- 아이템 파트 1: 🎫 기도 쿠폰 -->
+        <div class="shop-section-title">🕊️ 특별 쿠폰 교환소</div>
+        <div class="theme-item-card">
+            <div style="text-align: left;">
+                <div style="font-weight: bold; font-size: 13px;">🎫 기도제목 작성 쿠폰 1매</div>
+                <div style="font-size: 11px; color: var(--text-shadow);">필요: 오늘 타이핑 200 P</div>
+            </div>
+            <button class="action-btn" style="width: auto; padding: 6px 12px; font-size: 12px; background-color: var(--accent-color);" onclick="buyPrayCoupon()">구매하기</button>
+        </div>
+
+        <!-- 아이템 파트 2: 🔔 사운드 효과음 -->
+        <div class="shop-section-title">🔔 타이핑 사운드 교환 및 적용</div>
+        <div class="theme-item-card">
+            <div style="text-align: left;">
+                <div style="font-weight: bold; font-size: 13px;">🎵 기본 클래식 삐빅 소리</div>
+                <div style="font-size: 11px; color: var(--text-shadow);">기본 제공 (무료)</div>
+            </div>
+            <button class="action-btn" style="width: auto; padding: 6px 12px; font-size: 12px;" onclick="applySoundTheme('default', 0)">적용하기</button>
+        </div>
+        <div class="theme-item-card">
+            <div style="text-align: left;">
+                <div style="font-weight: bold; font-size: 13px;">🎮 8비트 레트로 타자기 소리</div>
+                <div style="font-size: 11px; color: var(--text-shadow);">필요: 오늘 타이핑 100 P</div>
+            </div>
+            <button class="action-btn" style="width: auto; padding: 6px 12px; font-size: 12px; background-color: var(--accent-color);" onclick="applySoundTheme('retro', 100)">교환 및 적용</button>
+        </div>
+        <div class="theme-item-card">
+            <div style="text-align: left;">
+                <div style="font-weight: bold; font-size: 13px;">🎹 잔잔한 옥타브 피아노 소리</div>
+                <div style="font-size: 11px; color: var(--text-shadow);">필요: 오늘 타이핑 150 P</div>
+            </div>
+            <button class="action-btn" style="width: auto; padding: 6px 12px; font-size: 12px; background-color: var(--accent-color);" onclick="applySoundTheme('piano', 150)">교환 및 적용</button>
+        </div>
+
+        <!-- 아이템 파트 3: ✨ 완성 시각 효과 -->
+        <div class="shop-section-title">✨ 완성 축하 시각 효과 교환 및 적용</div>
+        <div class="theme-item-card">
+            <div style="text-align: left;">
+                <div style="font-weight: bold; font-size: 13px;">🎉 화려한 축하 폭죽</div>
+                <div style="font-size: 11px; color: var(--text-shadow);">기본 제공 (무료)</div>
+            </div>
+            <button class="action-btn" style="width: auto; padding: 6px 12px; font-size: 12px;" onclick="applyVisualEffect('confetti', 0)">적용하기</button>
+        </div>
+        <div class="theme-item-card">
+            <div style="text-align: left;">
+                <div style="font-weight: bold; font-size: 13px;">✨ 은혜의 샤이닝 별빛 이펙트</div>
+                <div style="font-size: 11px; color: var(--text-shadow);">필요: 오늘 타이핑 150 P</div>
+            </div>
+            <button class="action-btn" style="width: auto; padding: 6px 12px; font-size: 12px; background-color: var(--accent-color);" onclick="applyVisualEffect('stars', 150)">교환 및 적용</button>
+        </div>
+
+        <!-- 아이템 파트 4: 🎨 배경 테마 -->
+        <div class="shop-section-title">🎨 배경 테마 교환 및 적용 (해금 테마는 적용 시 50 P)</div>
+        <button class="action-btn" onclick="selectTheme('default')" style="background-color: #4a6fa5; margin-bottom: 10px; font-size: 12px; padding: 8px;">⚪ 기본 테마로 돌아가기 (무료)</button>
         <div id="themeListContainer"></div>
-        <button class="action-btn" onclick="closeThemeModal()" style="background-color: #7f8c8d; margin-top: 10px;">닫기</button>
+
+        <button class="action-btn" onclick="closeShopModal()" style="background-color: #7f8c8d; margin-top: 10px;">상점 닫기</button>
+    </div>
+</div>
+
+<!-- 🕊️ 기도제목 등록 모달 -->
+<div class="modal-overlay" id="addPrayModal">
+    <div class="modal-content">
+        <div style="font-size: 30px; margin-bottom: 8px;">🕊️</div>
+        <h3 style="margin: 0 0 8px 0; font-size: 16px;">🕊️ 새로운 기도제목 등록하기</h3>
+        <textarea id="prayTitleInput" rows="3" placeholder="하나님께 올릴 진솔한 기도제목을 적어주세요."></textarea>
+        <button class="action-btn" onclick="savePrayTitle()">기도제목 보관함에 저장하기</button>
+        <button class="action-btn" onclick="closeAddPrayModal()" style="background-color: #7f8c8d; margin-top: 6px;">취소</button>
     </div>
 </div>
 
@@ -556,7 +738,7 @@
             <h2 id="modalTitle">창세기 1장</h2>
             <p style="font-weight: bold; font-size: 15px; color: #2b5c8f; margin-top: 8px;" id="modalMainMsg">필사를 은혜롭게 완료했습니다!</p>
             <p id="modalReflectionQuote" class="reflection-quote">"묵상 내용이 여기에 들어갑니다."</p>
-            <p id="modalDate" style="font-size: 11px; color: #7f8c8d; margin-top: 12px;">일시: 2026.07.21</p>
+            <p id="modalDate" style="font-size: 11px; color: #7f8c8d; margin-top: 12px;">일시: 2026.07.28</p>
             <div class="badge" id="cardBadge">✍️ 청지기 말씀 타이핑 게임</div>
         </div>
         <button class="action-btn" onclick="window.print()" style="background-color: #2b5c8f; margin-bottom: 8px;">🖨️ A4 묵상 카드 저장/출력</button>
@@ -566,9 +748,10 @@
 </div>
 
 <script>
-    // 🎵 Web Audio API 효과음 엔진
     let isSoundOn = true;
     let audioCtx = null;
+    let currentSoundType = localStorage.getItem('sound_theme_type') || 'default';
+    let currentVisualEffect = localStorage.getItem('visual_effect_type') || 'confetti';
 
     function initAudioContext() {
         if (!audioCtx) {
@@ -585,9 +768,19 @@
         try {
             var osc = audioCtx.createOscillator();
             var gain = audioCtx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(300 + Math.random() * 100, audioCtx.currentTime);
-            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            
+            if(currentSoundType === 'retro') {
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(150 + Math.random() * 50, audioCtx.currentTime);
+            } else if(currentSoundType === 'piano') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25 + (Math.floor(Math.random()*5)*100), audioCtx.currentTime);
+            } else {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(300 + Math.random() * 100, audioCtx.currentTime);
+            }
+
+            gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
             gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
             osc.connect(gain); gain.connect(audioCtx.destination);
             osc.start(); osc.stop(audioCtx.currentTime + 0.05);
@@ -611,92 +804,28 @@
         } catch(e) {}
     }
 
+    function triggerCelebrationEffect() {
+        if(currentVisualEffect === 'stars') {
+            if (typeof confetti === 'function') confetti({ particleCount: 120, spread: 100, shapes: ['star'], colors: ['#ffe066', '#ffffff', '#f4a261'] });
+        } else {
+            if (typeof confetti === 'function') confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+        }
+    }
+
     function toggleSound() {
         isSoundOn = !isSoundOn;
         document.getElementById('soundBtn').innerText = isSoundOn ? "🔊 소리 ON" : "🔇 소리 OFF";
     }
 
-    // ✝️ 주기도문 / 사도신경 / 십계명 데이터베이스
     const creedDatabase = {
-        lord_new: {
-            id: "lord_new",
-            title: "주기도문 (새번역)",
-            lines: [
-                "하늘에 계신 우리 아버지,",
-                "아버지의 이름을 거룩하게 하시며",
-                "아버지의 나라가 오게 하시며,",
-                "아버지의 뜻이 하늘에서와 같이 땅에서도 이루어지게 하소서.",
-                "오늘 우리에게 일용할 양식을 주시고,",
-                "우리가 우리에게 잘못한 사람을 용서하여 준 것 같이 우리 죄를 용서하여 주시고,",
-                "우리를 시험에 빠지지 않게 하시고 악에서 구하소서.",
-                "나라와 권능과 영광이 영원히 아버지의 것입니다. 아멘."
-            ]
-        },
-        lord_old: {
-            id: "lord_old",
-            title: "주기도문 (개역개정)",
-            lines: [
-                "하늘에 계신 우리 아버지여,",
-                "이름이 거룩히 여김을 받으시오며",
-                "나라이 임하옵시며,",
-                "뜻이 하늘에서 이룬 것 같이 땅에서도 이루어지이다.",
-                "오늘날 우리에게 일용할 양식을 주옵시고,",
-                "우리가 우리에게 죄 지은 자를 사하여 준 것 같이 우리 죄를 사하여 주옵시고,",
-                "우리를 시험에 들게 하지 마옵시고 다만 악에서 구하옵소서.",
-                "대개 나라와 권세와 영광이 아버지께 영원히 있사옵나이다. 아멘."
-            ]
-        },
-        apostle_new: {
-            id: "apostle_new",
-            title: "사도신경 (새번역)",
-            lines: [
-                "나는 전능하신 아버지 하나님, 천지의 창조주를 믿습니다.",
-                "나는 그의 유일하신 아들, 우리 주 예수 그리스도를 믿습니다.",
-                "그는 성령으로 감동되어 동정녀 마리아에게서 나시고,",
-                "본시오 빌라도에게 고난을 받아 십자가에 못 박혀 죽으시고,",
-                "장사된 지 사흘 만에 죽은 자 가운데서 다시 살으셨으며,",
-                "하늘에 오르시어 전능하신 아버지 하나님 우편에 앉아 계시다가,",
-                "거기로부터 살아 있는 자와 죽은 자를 심판하러 오십니다.",
-                "나는 성령을 믿으며, 거룩한 공교회와 성도의 교제와",
-                "죄를 용서받는 것과 몸의 부활과 영생을 믿습니다. 아멘."
-            ]
-        },
-        apostle_old: {
-            id: "apostle_old",
-            title: "사도신경 (개역개정)",
-            lines: [
-                "전능하사 천지를 만드신 하나님 아버지를 내가 믿사오며,",
-                "그 외아들 우리 주 예수 그리스도를 믿사오니,",
-                "이는 성령으로 감동하사 동정녀 마리아에게 나시고,",
-                "본시오 빌라도에게 고난을 받으사, 십자가에 못 박혀 죽으시고,",
-                "장사한 지 사흘 만에 죽은 자 가운데서 다시 살아나시며,",
-                "하늘에 오르사, 전능하신 하나님 우편에 앉아 계시다가,",
-                "저리로서 산 자와 죽은 자를 심판하러 오시리라.",
-                "성령을 믿사오며, 거룩한 공회와, 성도가 서로 교통하는 것과,",
-                "죄를 사하여 주시는 것과, 몸이 다시 사는 것과, 영원히 사는 것을 믿사옵나이다. 아멘."
-            ]
-        },
-        ten_commandments: {
-            id: "ten_commandments",
-            title: "십계명",
-            lines: [
-                "제일은, 너는 나 외에는 다른 신들을 네게 두지 말라.",
-                "제이는, 너를 위하여 새긴 우상을 만들지 말고 그것들에게 절하지 말며 그것들을 섬기지 말라.",
-                "제삼은, 너는 네 하나님 여호와의 이름을 망령되게 부르지 말라.",
-                "제사는, 안식일을 기억하여 거룩하게 지키라.",
-                "제오는, 네 부모를 공경하라.",
-                "제육은, 살인하지 말라.",
-                "제칠은, 간음하지 말라.",
-                "제팔은, 도둑질하지 말라.",
-                "제구는, 네 이웃에 대하여 거짓 증언하지 말라.",
-                "제십은, 네 이웃의 집을 탐내지 말라."
-            ]
-        }
+        lord_new: { id: "lord_new", title: "주기도문 (새번역)", lines: ["하늘에 계신 우리 아버지,", "아버지의 이름을 거룩하게 하시며", "아버지의 나라가 오게 하시며,", "아버지의 뜻이 하늘에서와 같이 땅에서도 이루어지게 하소서.", "오늘 우리에게 일용할 양식을 주시고,", "우리가 우리에게 잘못한 사람을 용서하여 준 것 같이 우리 죄를 용서하여 주시고,", "우리를 시험에 빠지지 않게 하시고 악에서 구하소서.", "나라와 권능과 영광이 영원히 아버지의 것입니다. 아멘."] },
+        lord_old: { id: "lord_old", title: "주기도문 (개역개정)", lines: ["하늘에 계신 우리 아버지여,", "이름이 거룩히 여김을 받으시오며", "나라이 임하옵시며,", "뜻이 하늘에서 이룬 것 같이 땅에서도 이루어지이다.", "오늘날 우리에게 일용할 양식을 주옵시고,", "우리가 우리에게 죄 지은 자를 사하여 준 것 같이 우리 죄를 사하여 주옵시고,", "우리를 시험에 들게 하지 마옵시고 다만 악에서 구하옵소서.", "대개 나라와 권세와 영광이 아버지께 영원히 있사옵나이다. 아멘."] },
+        apostle_new: { id: "apostle_new", title: "사도신경 (새번역)", lines: ["나는 전능하신 아버지 하나님, 천지의 창조주를 믿습니다.", "나는 그의 유일하신 아들, 우리 주 예수 그리스도를 믿습니다.", "그는 성령으로 감동되어 동정녀 마리아에게서 나시고,", "본시오 빌라도에게 고난을 받아 십자가에 못 박혀 죽으시고,", "장사된 지 사흘 만에 죽은 자 가운데서 다시 살으셨으며,", "하늘에 오르시어 전능하신 아버지 하나님 우편에 앉아 계시다가,", "거기로부터 살아 있는 자와 죽은 자를 심판하러 오십니다.", "나는 성령을 믿으며, 거룩한 공교회와 성도의 교제와", "죄를 용서받는 것과 몸의 부활과 영생을 믿습니다. 아멘."] },
+        apostle_old: { id: "apostle_old", title: "사도신경 (개역개정)", lines: ["전능하사 천지를 만드신 하나님 아버지를 내가 믿사오며,", "그 외아들 우리 주 예수 그리스도를 믿사오니,", "이는 성령으로 감동하사 동정녀 마리아에게 나시고,", "본시오 빌라도에게 고난을 받으사, 십자가에 못 박혀 죽으시고,", "장사한 지 사흘 만에 죽은 자 가운데서 다시 살아나시며,", "하늘에 오르사, 전능하신 하나님 우편에 앉아 계시다가,", "저리로서 산 자와 죽은 자를 심판하러 오시리라.", "성령을 믿사오며, 거룩한 공회와, 성도가 서로 교통하는 것과,", "죄를 사하여 주시는 것과, 몸이 다시 사는 것과, 영원히 사는 것을 믿사옵나이다. 아멘."] },
+        ten_commandments: { id: "ten_commandments", title: "십계명", lines: ["제일은, 너는 나 외에는 다른 신들을 네게 두지 말라.", "제이는, 너를 위하여 새긴 우상을 만들지 말고 그것들에게 절하지 말며 그것들을 섬기지 말라.", "제삼은, 너는 네 하나님 여호와의 이름을 망령되게 부르지 말라.", "제사는, 안식일을 기억하여 거룩하게 지키라.", "제오는, 네 부모를 공경하라.", "제육은, 살인하지 말라.", "제칠은, 간음하지 말라.", "제팔은, 도둑질하지 말라.", "제구는, 네 이웃에 대하여 거짓 증언하지 말라.", "제십은, 네 이웃의 집을 탐내지 말라."] }
     };
 
-    // 🏆 [타임어택 누적 글자 수 업적까지 추가된 최신 업적 데이터베이스]
     const badgeThresholds = [
-        // ⏱️ 타임어택 누적 글자 수 업적 (신규)
         { id: "ta_chars300",  type: "special", icon: "⏱️", name: "타임어택 300자", req: "타임어택 누적 300자 완료" },
         { id: "ta_chars500",  type: "special", icon: "⚡", name: "타임어택 500자", req: "타임어택 누적 500자 완료" },
         { id: "ta_chars700",  type: "special", icon: "🔥", name: "타임어택 700자", req: "타임어택 누적 700자 완료" },
@@ -704,7 +833,6 @@
         { id: "ta_chars2000", type: "special", icon: "🚀", name: "타임어택 2,000자", req: "타임어택 누적 2,000자 완료" },
         { id: "ta_chars5000", type: "special", icon: "🌌", name: "타임어택 5,000자", req: "타임어택 누적 5,000자 완료" },
 
-        // ✝️ 고백문 전용 훈장 세트
         { id: "c_lord",   type: "special", icon: "🙏", name: "주기도문 고백자", req: "주기도문 필사 1회 완료" },
         { id: "c_apostle",type: "special", icon: "⛪", name: "사도신경의 증인", req: "사도신경 필사 1회 완료" },
         { id: "c_ten",    type: "special", icon: "📜", name: "십계명 준수자", req: "십계명 필사 1회 완료" },
@@ -712,7 +840,6 @@
         { id: "c_step5",  type: "special", icon: "🔥", name: "고백의 열정", req: "고백문 총 5회 필사 완료" },
         { id: "c_master", type: "special", icon: "✨", name: "고백의 거장", req: "고백문 총 10회 필사 완료" },
 
-        // 📖 누적 글자 수 업적
         { id: "b100",  type: "count", chars: 100,   icon: "🌱", name: "첫 발걸음", req: "누적 100자 필사" },
         { id: "b300",  type: "count", chars: 300,   icon: "🌿", name: "지혜의 싹", req: "누적 300자 필사" },
         { id: "b500",  type: "count", chars: 500,   icon: "🌾", name: "믿음의 씨앗", req: "누적 500자 필사" },
@@ -724,16 +851,13 @@
         { id: "b7000", type: "count", chars: 7000,  icon: "💎", name: "영광의 보석", req: "누적 7,000자 필사" },
         { id: "b10000",type: "count", chars: 10000, icon: "👑", name: "만 자 대기록", req: "누적 10,000자 필사" },
 
-        // 🎯 말씀 퀴즈 업적
         { id: "qz_cnt1",  type: "special", icon: "🎯", name: "퀴즈 첫 정답", req: "말씀 퀴즈 1회 정답" },
         { id: "qz_cnt3",  type: "special", icon: "🧩", name: "말씀 탐험가", req: "말씀 퀴즈 3회 정답" },
         { id: "qz_cnt5",  type: "special", icon: "🎓", name: "말씀 박사", req: "말씀 퀴즈 5회 정답" },
 
-        // ⭐ 책갈피 업적
         { id: "bm_cnt1",  type: "special", icon: "⭐", name: "첫 말씀 보관", req: "책갈피 말씀 1개 저장" },
         { id: "bm_cnt3",  type: "special", icon: "🔖", name: "은혜 보물상자", req: "책갈피 말씀 3개 저장" },
 
-        // ⚡ 속도 및 완벽성 업적
         { id: "s_speed150",  type: "special", icon: "🌱", name: "다정한 필사", req: "타자 속도 150타/분 이상" },
         { id: "s_speed200",  type: "special", icon: "🚶", name: "경쾌한 걸음", req: "타자 속도 200타/분 이상" },
         { id: "s_speed300",  type: "special", icon: "🏃", name: "신속한 필사가", req: "타자 속도 300타/분 이상" },
@@ -789,7 +913,6 @@
         v45: { title: "시편 150:6", text: "호흡이 있는 자마다 여호와를 찬양할지어다 할렐루야." }
     };
 
-    // 🎨 테마 스토어 목록 (5개 신규 테마 확장 총 14개)
     const themeStoreList = [
         { id: "pink",    name: "🌸 파스텔 핑크", reqBadges: 2 },
         { id: "wood",    name: "🪵 따스한 우드", reqBadges: 4 },
@@ -829,6 +952,7 @@
         updateStatsTab();
         renderCalendar();
         generateRandomQuiz();
+        renderPrayList();
 
         if (typeof myBibleDatabase === 'undefined') return;
         for (let book in myBibleDatabase) {
@@ -910,6 +1034,7 @@
         if(tabId === 'stats-tab') updateStatsTab();
         if(tabId === 'badge-tab') renderBadgeExhibition();
         if(tabId === 'calendar-tab') renderCalendar();
+        if(tabId === 'pray-tab') renderPrayList();
     }
 
     let currentQuizAnswer = "";
@@ -948,7 +1073,7 @@
     function checkQuizAnswer(userAns) {
         if(userAns === currentQuizAnswer) {
             playSuccessSound();
-            if (typeof confetti === 'function') confetti({ particleCount: 80, spread: 60, origin: { y: 0.6 } });
+            triggerCelebrationEffect();
             let qzCount = parseInt(localStorage.getItem('quiz_correct_count')) || 0;
             qzCount++;
             localStorage.setItem('quiz_correct_count', qzCount);
@@ -1078,7 +1203,6 @@
         renderBookmarks();
     }
 
-    // ⏱️ 타임어택 미니게임 (누적 글자 수 저장 및 업적 연동)
     let taTimer = null; let taTimeLeft = 60; let taTypedCount = 0;
     function startTimeAttackGame() {
         taTimeLeft = 60; taTypedCount = 0;
@@ -1094,12 +1218,10 @@
             if(taTimeLeft <= 0) {
                 clearInterval(taTimer);
                 
-                // 타임어택 누적 글자 수 저장
                 let totalTaChars = parseInt(localStorage.getItem('total_ta_typed_count')) || 0;
                 totalTaChars += taTypedCount;
                 localStorage.setItem('total_ta_typed_count', totalTaChars);
 
-                // 전체 누적 글자 수에도 합성
                 totalLifeTypedCount += taTypedCount;
                 todayTypedCount += taTypedCount;
                 localStorage.setItem('total_life_typed_count', totalLifeTypedCount);
@@ -1192,7 +1314,6 @@
                 
                 if (b.type === "count" && totalLifeTypedCount >= b.chars) shouldUnlock = true;
                 
-                // 타임어택 누적 글자 수 업적 조건
                 if (b.id === "ta_chars300" && totalTaChars >= 300) shouldUnlock = true;
                 if (b.id === "ta_chars500" && totalTaChars >= 500) shouldUnlock = true;
                 if (b.id === "ta_chars700" && totalTaChars >= 700) shouldUnlock = true;
@@ -1200,7 +1321,6 @@
                 if (b.id === "ta_chars2000" && totalTaChars >= 2000) shouldUnlock = true;
                 if (b.id === "ta_chars5000" && totalTaChars >= 5000) shouldUnlock = true;
 
-                // 고백문 전용 훈장 조건
                 if (b.id === "c_lord" && lordFinished) shouldUnlock = true;
                 if (b.id === "c_apostle" && apostleFinished) shouldUnlock = true;
                 if (b.id === "c_ten" && tenFinished) shouldUnlock = true;
@@ -1227,7 +1347,7 @@
 
         if (newlyUnlocked) { 
             localStorage.setItem('unlocked_badges', JSON.stringify(unlockedBadges)); 
-            if (typeof confetti === 'function') confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } }); 
+            triggerCelebrationEffect();
         }
         renderBadgeExhibition();
     }
@@ -1307,6 +1427,14 @@
                 currentIndex++;
                 if (currentIndex < currentLines.length) { typeInput.value = ''; renderVerse(); }
                 else {
+                    if (currentBook && currentChapter) {
+                        let chapterKey = "chap_finish_" + currentBook + "_" + currentChapter;
+                        let count = parseInt(localStorage.getItem(chapterKey)) || 0;
+                        localStorage.setItem(chapterKey, count + 1);
+                        updateChapterFinishDisplay();
+                        onBookChange();
+                    }
+
                     if (currentCreedId) {
                         let cCount = parseInt(localStorage.getItem('creed_finish_count')) || 0;
                         cCount++;
@@ -1371,7 +1499,7 @@
         
         document.getElementById('modalTitle').innerText = currentTitle;
         document.getElementById('modalReflectionQuote').innerText = "\"" + (text || '아멘.') + "\"";
-        if (typeof confetti === 'function') confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+        triggerCelebrationEffect();
         document.getElementById('celebrateModal').style.display = 'flex';
     }
 
@@ -1388,45 +1516,194 @@
     }
 
     function onBookChange() {
-        const book = document.getElementById('book-select').value; const chapterSelect = document.getElementById('chapter-select'); chapterSelect.innerHTML = '';
-        for (let chapter in parsedBibleData[book]) { let opt = document.createElement('option'); opt.value = chapter; opt.innerText = chapter; chapterSelect.appendChild(opt); }
+        const book = document.getElementById('book-select').value; 
+        const chapterSelect = document.getElementById('chapter-select'); 
+        chapterSelect.innerHTML = '';
+        for (let chapter in parsedBibleData[book]) { 
+            let opt = document.createElement('option'); 
+            opt.value = chapter; 
+            let key = "chap_finish_" + book + "_" + chapter;
+            let finishCount = parseInt(localStorage.getItem(key)) || 0;
+            opt.innerText = chapter + (finishCount > 0 ? " (필사 " + finishCount + "회 완료)" : ""); 
+            chapterSelect.appendChild(opt); 
+        }
+        updateChapterFinishDisplay();
     }
 
-    function openThemeModal() {
+    function updateChapterFinishDisplay() {
+        const book = document.getElementById('book-select').value;
+        const chap = document.getElementById('chapter-select').value;
+        if(book && chap) {
+            let key = "chap_finish_" + book + "_" + chap;
+            let finishCount = parseInt(localStorage.getItem(key)) || 0;
+            document.getElementById('chapterFinishCountDisplay').innerText = finishCount + "회 완독";
+        }
+    }
+
+    function openShopModal() {
         const container = document.getElementById('themeListContainer'); container.innerHTML = '';
         let unlockedBadges = JSON.parse(localStorage.getItem('unlocked_badges')) || [];
         const tokenCount = unlockedBadges.length;
+
+        document.getElementById('shopTokenCount').innerText = "🪙 훈장 토큰: " + tokenCount + "개";
+        document.getElementById('shopPointCount').innerText = "💎 오늘 포인트: " + todayTypedCount + " P";
 
         themeStoreList.forEach(function(t) {
             const isUnlocked = tokenCount >= t.reqBadges;
             const div = document.createElement('div'); div.className = 'theme-item-card';
             div.innerHTML = `
                 <div style="text-align: left;">
-                    <div style="font-weight: bold; font-size: 14px;">${t.name}</div>
-                    <div style="font-size: 11px; color: var(--text-shadow);">해금 조건: 훈장 ${t.reqBadges}개 이상 보유</div>
+                    <div style="font-weight: bold; font-size: 13px;">${t.name}</div>
+                    <div style="font-size: 10px; color: var(--text-shadow);">해금: 훈장 ${t.reqBadges}개 이상 / 적용 시 50 P</div>
                 </div>
                 <div>${isUnlocked 
-                    ? `<button class="action-btn" style="padding: 6px 12px; font-size: 12px;" onclick="selectTheme('${t.id}')">적용하기</button>`
-                    : `<span style="font-size: 12px; color: #e63946; font-weight: bold;">🔒 잠김</span>`}</div>
+                    ? `<button class="action-btn" style="padding: 5px 10px; font-size: 11px; background-color: var(--accent-color);" onclick="selectTheme('${t.id}', 50)">적용 (50 P)</button>`
+                    : `<span style="font-size: 11px; color: #e63946; font-weight: bold;">🔒 잠김</span>`}</div>
             `;
             container.appendChild(div);
         });
-        document.getElementById('themeModal').style.display = 'flex';
+        document.getElementById('shopModal').style.display = 'flex';
     }
 
-    function closeThemeModal() { document.getElementById('themeModal').style.display = 'none'; }
+    function closeShopModal() { document.getElementById('shopModal').style.display = 'none'; }
     
-    function selectTheme(id) { 
+    function applySoundTheme(val, cost) {
+        if(currentSoundType === val) {
+            return alert('이미 적용된 효과음입니다!');
+        }
+        if(cost > 0 && todayTypedCount < cost) {
+            return alert('💎 오늘 포인트가 부족합니다! (필요: ' + cost + ' P / 현재: ' + todayTypedCount + ' P)');
+        }
+        if(cost > 0) {
+            todayTypedCount -= cost;
+            localStorage.setItem('today_typed_count', todayTypedCount);
+            updateGoalProgressBar();
+        }
+        currentSoundType = val;
+        localStorage.setItem('sound_theme_type', val);
+        openShopModal();
+        alert('🔔 타이핑 사운드가 교환 및 적용되었습니다!');
+    }
+
+    function applyVisualEffect(val, cost) {
+        if(currentVisualEffect === val) {
+            return alert('이미 적용된 시각 효과입니다!');
+        }
+        if(cost > 0 && todayTypedCount < cost) {
+            return alert('💎 오늘 포인트가 부족합니다! (필요: ' + cost + ' P / 현재: ' + todayTypedCount + ' P)');
+        }
+        if(cost > 0) {
+            todayTypedCount -= cost;
+            localStorage.setItem('today_typed_count', todayTypedCount);
+            updateGoalProgressBar();
+        }
+        currentVisualEffect = val;
+        localStorage.setItem('visual_effect_type', val);
+        openShopModal();
+        triggerCelebrationEffect();
+        alert('✨ 완성 시각 효과가 교환 및 적용되었습니다!');
+    }
+
+    function buyPrayCoupon() {
+        if(todayTypedCount < 200) {
+            return alert('💎 오늘 포인트가 부족합니다! (필요: 200 P / 현재: ' + todayTypedCount + ' P)');
+        }
+        todayTypedCount -= 200;
+        localStorage.setItem('today_typed_count', todayTypedCount);
+        
+        let couponCount = parseInt(localStorage.getItem('pray_coupon_count')) || 0;
+        couponCount++;
+        localStorage.setItem('pray_coupon_count', couponCount);
+
+        updateGoalProgressBar();
+        openShopModal();
+        renderPrayList();
+        alert('🎫 기도제목 작성 쿠폰 1매를 성공적으로 구매했습니다! (기도 보관함에서 확인하세요)');
+    }
+
+    function openAddPrayModal() {
+        let couponCount = parseInt(localStorage.getItem('pray_coupon_count')) || 0;
+        if(couponCount <= 0) {
+            return alert('🎫 보유한 기도 쿠폰이 없습니다. 훈장 상점에서 포인트를 사용해 쿠폰을 먼저 교환하세요!');
+        }
+        document.getElementById('prayTitleInput').value = '';
+        document.getElementById('addPrayModal').style.display = 'flex';
+    }
+
+    function closeAddPrayModal() { document.getElementById('addPrayModal').style.display = 'none'; }
+
+    function savePrayTitle() {
+        const text = document.getElementById('prayTitleInput').value.trim();
+        if(!text) return alert('기도제목을 입력해 주세요.');
+        
+        let couponCount = parseInt(localStorage.getItem('pray_coupon_count')) || 0;
+        if(couponCount > 0) {
+            couponCount--;
+            localStorage.setItem('pray_coupon_count', couponCount);
+        }
+
+        let prayList = JSON.parse(localStorage.getItem('my_pray_list')) || [];
+        prayList.unshift({ text: text, date: new Date().toLocaleDateString() });
+        localStorage.setItem('my_pray_list', JSON.stringify(prayList));
+
+        closeAddPrayModal();
+        renderPrayList();
+        alert('🕊️ 기도제목이 은혜롭게 저장되었습니다!');
+    }
+
+    function renderPrayList() {
+        let couponCount = parseInt(localStorage.getItem('pray_coupon_count')) || 0;
+        document.getElementById('prayCouponDisplay').innerText = "🎫 보유 기도 쿠폰: " + couponCount + "개";
+
+        const container = document.getElementById('prayListContainer');
+        let prayList = JSON.parse(localStorage.getItem('my_pray_list')) || [];
+        if(prayList.length === 0) return container.innerHTML = '<p style="text-align:center; color:var(--text-shadow); font-size:13px;">등록된 기도제목이 없습니다.</p>';
+        container.innerHTML = '';
+        prayList.forEach(function(item, idx) {
+            const div = document.createElement('div'); div.className = 'pray-card';
+            div.innerHTML = `
+                <div style="display:flex; justify-content:space-between; color:var(--primary-color); font-weight:bold; margin-bottom:4px;">
+                    <span>🙏 기도제목 #${prayList.length - idx}</span>
+                    <span>${item.date} <button style="border:none; background:none; cursor:pointer;" onclick="removePray(${idx})">❌</button></span>
+                </div>
+                <div>"${item.text}"</div>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function removePray(idx) {
+        let prayList = JSON.parse(localStorage.getItem('my_pray_list')) || [];
+        prayList.splice(idx, 1);
+        localStorage.setItem('my_pray_list', JSON.stringify(prayList));
+        renderPrayList();
+    }
+
+    function selectTheme(id, cost) { 
+        if(!cost) cost = 0;
+
         if(id === 'default') {
             document.body.removeAttribute('data-theme');
             localStorage.removeItem('active_theme');
             alert('기본 테마로 변경되었습니다!');
         } else {
+            const currentSaved = localStorage.getItem('active_theme');
+            if(currentSaved === id) {
+                return alert('이미 적용되어 있는 테마입니다!');
+            }
+            if(cost > 0 && todayTypedCount < cost) {
+                return alert('💎 오늘 포인트가 부족합니다! (필요: ' + cost + ' P / 현재: ' + todayTypedCount + ' P)');
+            }
+            if(cost > 0) {
+                todayTypedCount -= cost;
+                localStorage.setItem('today_typed_count', todayTypedCount);
+                updateGoalProgressBar();
+            }
             document.body.setAttribute('data-theme', id); 
             localStorage.setItem('active_theme', id); 
-            alert('새로운 테마가 적용되었습니다!'); 
+            alert('🎨 새로운 배경 테마가 교환 및 적용되었습니다!'); 
         }
-        closeThemeModal(); 
+        closeShopModal(); 
     }
 
     function applySavedTheme() { 
@@ -1452,10 +1729,52 @@
         if (document.body.getAttribute('data-theme') === 'dark') { applySavedTheme(); themeBtn.innerText = '야간 모드'; }
         else { document.body.setAttribute('data-theme', 'dark'); themeBtn.innerText = '일반 모드'; }
     });
+
+    function exportDataBackup() {
+        let backupData = {};
+        for (let i = 0; i < localStorage.length; i++) {
+            let key = localStorage.key(i);
+            backupData[key] = localStorage.getItem(key);
+        }
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupData));
+        const downloadAnchor = document.createElement('a');
+        const fileName = "청지기_말씀_필사_백업_" + new Date().toISOString().slice(0,10) + ".json";
+        downloadAnchor.setAttribute("href", dataStr);
+        downloadAnchor.setAttribute("download", fileName);
+        document.body.appendChild(downloadAnchor);
+        downloadAnchor.click();
+        downloadAnchor.remove();
+        alert("💾 백업 파일 다운로드가 시작되었습니다!");
+    }
+
+    function triggerImportData() { document.getElementById('importFileInput').click(); }
+
+    function importDataBackup(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const importedData = JSON.parse(e.target.result);
+                if (confirm("기존 데이터에 백업 내용을 덮어씌우시겠습니까?")) {
+                    for (let key in importedData) {
+                        localStorage.setItem(key, importedData[key]);
+                    }
+                    alert("🎉 복원이 성공적으로 완료되었습니다!");
+                    location.reload();
+                }
+            } catch (err) {
+                alert("❌ 백업 파일 형식이 올바르지 않습니다.");
+            }
+        };
+        reader.readAsText(file);
+    }
 </script>
 
 <!-- =================================================================
      📦 [성경 데이터베이스 집합소]
+     사용자님이 성서공회 등에서 복사하여 자유롭게 붙여넣는 공간입니다.
      ================================================================= -->
 <script>
     const myBibleDatabase = {
@@ -7821,7 +8140,7 @@
 14   속히 보기를 바라노니 또한 우리가 대면하여 말하리라
 15   평강이 네게 있을지어다 여러 친구가 네게 문안하느니라 너는 친구들의 이름을 들어 문안하라`
 
-    };
+   };
 </script>
 
 </body>
