@@ -142,7 +142,6 @@
         .stat-bar-bg { width: 100%; height: 6px; background-color: var(--light-gray); border-radius: 3px; margin-top: 6px; overflow: hidden; }
         .stat-bar-fill { height: 100%; width: 0%; background-color: var(--primary-color); transition: width 0.3s; }
 
-        /* ✨ 스크롤 없이 깔끔한 2~3열 격자(Grid) 스타일 적용 */
         .tabs {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
@@ -161,7 +160,7 @@
             cursor: pointer;
             transition: all 0.2s ease;
             text-align: center;
-            white-space: nowrap; /* 단일 탭 내 글자 줄바꿈 철저 방지 */
+            white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
@@ -336,7 +335,6 @@
         </div>
     </div>
 
-    <!-- 2~3열 반응형 탭 버튼 영역 -->
     <div class="tabs">
         <button class="tab-btn active" id="btn-bible" onclick="switchTab('bible-tab')">📖 성경 통독</button>
         <button class="tab-btn" id="btn-creed" onclick="switchTab('creed-tab')">✝️ 주기도문/사도신경</button>
@@ -691,7 +689,6 @@
             <span id="shopPointCount">💎 오늘 포인트: 0 P</span>
         </div>
 
-        <!-- 아이템 파트 1: 🎫 기도 쿠폰 -->
         <div class="shop-section-title">🕊️ 특별 쿠폰 교환소</div>
         <div class="theme-item-card">
             <div style="text-align: left;">
@@ -701,7 +698,6 @@
             <button class="action-btn" style="width: auto; padding: 6px 12px; font-size: 12px; background-color: var(--accent-color);" onclick="buyPrayCoupon()">구매하기</button>
         </div>
 
-        <!-- 아이템 파트 2: 🔔 사운드 효과음 -->
         <div class="shop-section-title">🔔 타이핑 사운드 교환 및 적용</div>
         <div class="theme-item-card">
             <div style="text-align: left;">
@@ -725,7 +721,6 @@
             <button class="action-btn" style="width: auto; padding: 6px 12px; font-size: 12px; background-color: var(--accent-color);" onclick="applySoundTheme('piano', 150)">교환 및 적용</button>
         </div>
 
-        <!-- 아이템 파트 3: ✨ 완성 시각 효과 -->
         <div class="shop-section-title">✨ 완성 축하 시각 효과 교환 및 적용</div>
         <div class="theme-item-card">
             <div style="text-align: left;">
@@ -742,7 +737,6 @@
             <button class="action-btn" style="width: auto; padding: 6px 12px; font-size: 12px; background-color: var(--accent-color);" onclick="applyVisualEffect('stars', 150)">교환 및 적용</button>
         </div>
 
-        <!-- 아이템 파트 4: 🎨 배경 테마 -->
         <div class="shop-section-title">🎨 배경 테마 교환 및 적용 (해금 테마는 적용 시 50 P)</div>
         <button class="action-btn" onclick="selectTheme('default')" style="background-color: #4a6fa5; margin-bottom: 10px; font-size: 12px; padding: 8px;">⚪ 기본 테마로 돌아가기 (무료)</button>
         <div id="themeListContainer"></div>
@@ -1056,10 +1050,25 @@
 
     let targetPrayReplyIndex = null;
 
+    // ✨ 날짜가 바꼈는지 체크하여 오늘 목표 필사량을 초기화하는 함수
+    function checkAndResetDailyStats() {
+        const todayStr = new Date().toISOString().split('T')[0];
+        const lastTypedDate = localStorage.getItem('last_typed_date');
+
+        if (lastTypedDate !== todayStr) {
+            todayTypedCount = 0;
+            localStorage.setItem('today_typed_count', 0);
+            localStorage.setItem('last_typed_date', todayStr);
+        } else {
+            todayTypedCount = parseInt(localStorage.getItem('today_typed_count')) || 0;
+        }
+    }
+
     window.onload = function() {
         document.body.addEventListener('touchstart', function() { initAudioContext(); }, { once: true });
         document.body.addEventListener('click', function() { initAudioContext(); }, { once: true });
 
+        checkAndResetDailyStats(); // 날짜 체크 및 초기화
         loadDashboardStats(); 
         loadHistoryList(); 
         renderBadgeExhibition();
@@ -1088,7 +1097,8 @@
     function loadDashboardStats() {
         let streak = parseInt(localStorage.getItem('transcription_streak')) || 0;
         document.getElementById('streakValue').innerText = streak + "일째";
-        todayTypedCount = parseInt(localStorage.getItem('today_typed_count')) || 0;
+        
+        checkAndResetDailyStats();
         totalLifeTypedCount = parseInt(localStorage.getItem('total_life_typed_count')) || 0;
         document.getElementById('totalWordsCounter').innerText = "총 누적 글자 수: " + totalLifeTypedCount + "자";
         maxSpeedCPM = parseInt(localStorage.getItem('max_speed_cpm')) || 0;
@@ -1103,6 +1113,7 @@
     }
 
     function updateGoalProgressBar() {
+        checkAndResetDailyStats();
         document.getElementById('goalProgressLabel').innerText = "🎯 오늘 목표 달성도 (" + todayTypedCount + " / " + DAILY_GOAL_CHARS + "자)";
         document.getElementById('goalBarFill').style.width = Math.min((todayTypedCount / DAILY_GOAL_CHARS) * 100, 100) + "%";
     }
@@ -1375,7 +1386,9 @@
                 localStorage.setItem('total_ta_typed_count', totalTaChars);
 
                 totalLifeTypedCount += taTypedCount;
+                checkAndResetDailyStats();
                 todayTypedCount += taTypedCount;
+                
                 localStorage.setItem('total_life_typed_count', totalLifeTypedCount);
                 localStorage.setItem('today_typed_count', todayTypedCount);
 
@@ -1434,6 +1447,7 @@
     });
 
     function updateStatsTab() {
+        checkAndResetDailyStats();
         let totalTaChars = parseInt(localStorage.getItem('total_ta_typed_count')) || 0;
         document.getElementById('statTodayChars').innerText = todayTypedCount + " 자";
         document.getElementById('statTotalChars').innerText = totalLifeTypedCount + " 자";
@@ -1575,6 +1589,7 @@
                     updateSpeedDisplay();
                 }
 
+                checkAndResetDailyStats();
                 todayTypedCount += targetText.length; totalLifeTypedCount += targetText.length;
                 localStorage.setItem('today_typed_count', todayTypedCount); localStorage.setItem('total_life_typed_count', totalLifeTypedCount);
                 
@@ -1606,6 +1621,10 @@
 
                     document.getElementById('playerSection').style.display = 'none'; typeInput.value = '';
                     document.getElementById('modalVersePreview').innerText = currentLines.join('\n');
+                    
+                    // ✨ 이전 작성했던 묵상 내용 초기화
+                    document.getElementById('reflectionInput').value = '';
+                    
                     document.getElementById('reflectionModal').style.display = 'flex';
                 }
             } else { hasMistakeInCurrentVerse = true; alert('문장이 다릅니다. 빨간색 표시를 확인하세요!'); }
@@ -1702,6 +1721,7 @@
         let unlockedBadges = JSON.parse(localStorage.getItem('unlocked_badges')) || [];
         const tokenCount = unlockedBadges.length;
 
+        checkAndResetDailyStats();
         document.getElementById('shopTokenCount').innerText = "🪙 훈장 토큰: " + tokenCount + "개";
         document.getElementById('shopPointCount').innerText = "💎 오늘 포인트: " + todayTypedCount + " P";
 
@@ -1725,6 +1745,7 @@
     function closeShopModal() { document.getElementById('shopModal').style.display = 'none'; }
     
     function applySoundTheme(val, cost) {
+        checkAndResetDailyStats();
         if(currentSoundType === val) {
             return alert('이미 적용된 효과음입니다!');
         }
@@ -1743,6 +1764,7 @@
     }
 
     function applyVisualEffect(val, cost) {
+        checkAndResetDailyStats();
         if(currentVisualEffect === val) {
             return alert('이미 적용된 시각 효과입니다!');
         }
@@ -1762,6 +1784,7 @@
     }
 
     function buyPrayCoupon() {
+        checkAndResetDailyStats();
         if(todayTypedCount < 200) {
             return alert('💎 오늘 포인트가 부족합니다! (필요: 200 P / 현재: ' + todayTypedCount + ' P)');
         }
@@ -1899,6 +1922,7 @@
 
     function selectTheme(id, cost) { 
         if(!cost) cost = 0;
+        checkAndResetDailyStats();
 
         if(id === 'default') {
             document.body.removeAttribute('data-theme');
@@ -2001,7 +2025,7 @@
 
 업데이트 내용입니다.
 
-1. 시편, 잠언, 요한1,2,3서, 베드로전후서, 마가복음 추가!/로마서 추가(7.29.) 
+1. 시편, 잠언, 요한1,2,3서, 베드로전후서, 마가복음 추가! 
 2. 🏪 훈장 상점 정비 (타이핑 포인트 개념 도입/타이핑 포인트로 효과음, 테마, 기도 쿠폰 교환 가능)
 3. 기도 쿠폰을 통해 나만의 기도제목을 적어보시고 기도보관함에 넣어 기도해보세요.
 -언젠가 하나님의 응답이 있으시다면 기도제목에 응답 댓글을 남기실 수 있습니다.
@@ -9561,7 +9585,6 @@
 25   나의 복음과 예수 그리스도를 전파함은 영세 전부터 감추어졌다가
 26   이제는 나타내신 바 되었으며 영원하신 하나님의 명을 따라 선지자들의 글로 말미암아 모든 민족이 믿어 순종하게 하시려고 알게 하신 바 그 신비의 계시를 따라 된 것이니 이 복음으로 너희를 능히 견고하게 하실
 27   지혜로우신 하나님께 예수 그리스도로 말미암아 영광이 세세무궁하도록 있을지어다 아멘`
-
 
     };
 </script>
